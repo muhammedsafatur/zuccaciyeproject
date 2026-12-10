@@ -1,4 +1,15 @@
-import { Product } from './products';
+import type { Product } from './products';
+
+const compareTr = (left: string, right: string) => left.localeCompare(right, 'tr-TR');
+const searchKey = (value: string) => value.trim().normalize('NFC').toLocaleLowerCase('tr-TR');
+
+export function catalogOptions(products: Product[]) {
+  return {
+    types: [...new Set(products.map(product => product.type))].sort(compareTr),
+    brands: [...new Set(products.map(product => product.brand))].sort(compareTr),
+    colors: [...new Set(products.map(product => product.color))].sort(compareTr),
+  };
+}
 
 export const filterProducts = (
   products: Product[],
@@ -28,11 +39,8 @@ export const filterProducts = (
     filteredProducts = filteredProducts.filter(product => product.color === color);
   }
 
-  if (productName) {
-    filteredProducts = filteredProducts.filter(product =>
-      product.name.toLowerCase().includes(productName.toLowerCase())
-    );
-  }
+  const query = searchKey(productName);
+  if (query) filteredProducts = filteredProducts.filter(product => searchKey(product.name).includes(query));
 
   filteredProducts = filteredProducts.filter(
     product => parseFloat(product.price.replace('₺', '')) >= priceRange[0] &&
@@ -41,10 +49,10 @@ export const filterProducts = (
 
   switch (sortBy) {
     case 'alphabetical':
-      filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+      filteredProducts.sort((a, b) => compareTr(a.name, b.name));
       break;
     case 'alphabetical-desc':
-      filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+      filteredProducts.sort((a, b) => compareTr(b.name, a.name));
       break;
     case 'price-asc':
       filteredProducts.sort((a, b) => parseFloat(a.price.replace('₺', '')) - parseFloat(b.price.replace('₺', '')));
