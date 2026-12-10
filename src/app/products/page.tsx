@@ -4,8 +4,10 @@ import React, { useState, ChangeEvent } from 'react';
 import { Grid, Typography, Pagination, Box, SelectChangeEvent } from '@mui/material';
 import ProductCard from '@/components/ProductCard';
 import { products } from './products';
-import { filterProducts } from './filter';
+import { catalogOptions, filterProducts } from './filter';
 import FilterSortPanel from '@/components/FilterSortPanel';
+
+const options = catalogOptions(products);
 
 const ProductsPage = () => {
   const [page, setPage] = useState(1);
@@ -18,7 +20,7 @@ const ProductsPage = () => {
   const [sortBy, setSortBy] = useState('alphabetical');
   const itemsPerPage = 12;
 
-  const handleChangePage = (event: React.ChangeEvent<unknown>, value: number) => {
+  const handleChangePage = (_event: React.ChangeEvent<unknown>, value: number) => {
     setPage(value);
   };
 
@@ -69,6 +71,7 @@ const ProductsPage = () => {
         Ürünlerimiz
       </Typography>
       <FilterSortPanel
+        options={options}
         filter={filter}
         priceRange={priceRange}
         productType={productType}
@@ -84,6 +87,9 @@ const ProductsPage = () => {
         handleChangeProductName={handleChangeProductName}
         handleChangeSortBy={handleChangeSortBy}
       />
+      {paginatedProducts.length === 0 && (
+        <Typography role="status" sx={{ my: 3 }}>Seçilen filtrelere uyan ürün yok.</Typography>
+      )}
       <Grid container spacing={4}>
         {paginatedProducts.map(product => (
           <Grid item key={product.id} xs={12} sm={6} md={4}>
@@ -98,13 +104,13 @@ const ProductsPage = () => {
           </Grid>
         ))}
       </Grid>
-      <Pagination
+      {totalPages > 1 && <Pagination
         count={totalPages}
         page={page}
         onChange={handleChangePage}
         color="primary"
         sx={{ marginTop: '20px', display: 'flex', justifyContent: 'center' }}
-      />
+      />}
     </Box>
   );
 };

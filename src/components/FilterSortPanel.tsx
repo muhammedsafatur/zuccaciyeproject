@@ -2,6 +2,7 @@ import React, { ChangeEvent } from 'react';
 import { FormControl, InputLabel, Select, MenuItem, TextField, Card, CardContent, Box, SelectChangeEvent, Typography } from '@mui/material';
 
 interface FilterSortPanelProps {
+  options: { types: string[]; brands: string[]; colors: string[] };
   filter: string;
   priceRange: number[];
   productType: string;
@@ -19,7 +20,7 @@ interface FilterSortPanelProps {
 }
 
 const FilterSortPanel: React.FC<FilterSortPanelProps> = ({
-  filter,
+  options, filter,
   priceRange,
   productType,
   brand,
@@ -35,49 +36,36 @@ const FilterSortPanel: React.FC<FilterSortPanelProps> = ({
   handleChangeSortBy
 }) => {
   return (
-    <Box sx={{ display: 'flex', gap: '16px' }}>
-      <Card sx={{ flex: '1 1 20%', position: 'sticky', top: '20px', alignSelf: 'flex-start' }}>
+    <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: 2 }}>
+      <Card sx={{ flex: '1 1 20%', width: { xs: '100%', md: 'auto' }, alignSelf: 'flex-start' }}>
         <CardContent>
-          <FormControl variant="outlined" sx={{ minWidth: 200, marginBottom: '20px' }}>
-            <InputLabel>Stok Durumu</InputLabel>
-            <Select value={filter} onChange={handleChangeFilter} label="Stok Durumu">
+          <FormControl variant="outlined" sx={{ minWidth: { xs: 0, sm: 180 }, width: '100%', marginBottom: '20px' }}>
+            <InputLabel id="filter-stock">Stok Durumu</InputLabel>
+            <Select labelId="filter-stock" value={filter} onChange={handleChangeFilter} label="Stok Durumu">
               <MenuItem value="Hepsi">Hepsi</MenuItem>
               <MenuItem value="Mevcut">Mevcut</MenuItem>
               <MenuItem value="Bitti">Bitti</MenuItem>
             </Select>
           </FormControl>
-          <FormControl variant="outlined" sx={{ minWidth: 200, marginBottom: '20px' }}>
-            <InputLabel>Ürün Türü</InputLabel>
-            <Select value={productType} onChange={handleChangeProductType} label="Ürün Türü">
+          <FormControl variant="outlined" sx={{ minWidth: { xs: 0, sm: 180 }, width: '100%', marginBottom: '20px' }}>
+            <InputLabel id="filter-type">Ürün Türü</InputLabel>
+            <Select labelId="filter-type" value={productType} onChange={handleChangeProductType} label="Ürün Türü">
               <MenuItem value="Hepsi">Hepsi</MenuItem>
-              <MenuItem value="Çaydanlık">Çaydanlık</MenuItem>
-              <MenuItem value="Tabak">Tabak</MenuItem>
-              <MenuItem value="Şişe">Şişe</MenuItem>
-              <MenuItem value="Tencere">Tencere</MenuItem>
-              <MenuItem value="Bardak">Bardak</MenuItem>
-              <MenuItem value="Kupa">Kupa</MenuItem>
-              <MenuItem value="Set">Set</MenuItem>
-              <MenuItem value="Makine">Makine</MenuItem>
+              {options.types.map(value => <MenuItem key={value} value={value}>{value}</MenuItem>)}
             </Select>
           </FormControl>
-          <FormControl variant="outlined" sx={{ minWidth: 200, marginBottom: '20px' }}>
-            <InputLabel>Marka</InputLabel>
-            <Select value={brand} onChange={handleChangeBrand} label="Marka">
+          <FormControl variant="outlined" sx={{ minWidth: { xs: 0, sm: 180 }, width: '100%', marginBottom: '20px' }}>
+            <InputLabel id="filter-brand">Marka</InputLabel>
+            <Select labelId="filter-brand" value={brand} onChange={handleChangeBrand} label="Marka">
               <MenuItem value="Hepsi">Hepsi</MenuItem>
-              <MenuItem value="BrandA">BrandA</MenuItem>
-              <MenuItem value="BrandB">BrandB</MenuItem>
-              <MenuItem value="BrandC">BrandC</MenuItem>
-              {/* Diğer markalar... */}
+              {options.brands.map(value => <MenuItem key={value} value={value}>{value}</MenuItem>)}
             </Select>
           </FormControl>
-          <FormControl variant="outlined" sx={{ minWidth: 200, marginBottom: '20px' }}>
-            <InputLabel>Renk</InputLabel>
-            <Select value={color} onChange={handleChangeColor} label="Renk">
+          <FormControl variant="outlined" sx={{ minWidth: { xs: 0, sm: 180 }, width: '100%', marginBottom: '20px' }}>
+            <InputLabel id="filter-color">Renk</InputLabel>
+            <Select labelId="filter-color" value={color} onChange={handleChangeColor} label="Renk">
               <MenuItem value="Hepsi">Hepsi</MenuItem>
-              <MenuItem value="Beyaz">Beyaz</MenuItem>
-              <MenuItem value="Mavi">Mavi</MenuItem>
-              <MenuItem value="Şeffaf">Şeffaf</MenuItem>
-              {/* Diğer renkler... */}
+              {options.colors.map(value => <MenuItem key={value} value={value}>{value}</MenuItem>)}
             </Select>
           </FormControl>
           <Typography gutterBottom>Fiyat Aralığı</Typography>
@@ -100,8 +88,8 @@ const FilterSortPanel: React.FC<FilterSortPanelProps> = ({
         </CardContent>
       </Card>
       <Box sx={{ flex: '1 1 80%' }}>
-        <Card sx={{ marginBottom: '20px', position: 'sticky', top: '20px', zIndex: 1 }}>
-          <CardContent sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '20px' }}>
+        <Card sx={{ marginBottom: '20px' }}>
+          <CardContent sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'stretch', flexDirection: { xs: 'column', sm: 'row' }, gap: 2 }}>
             <TextField
               label="Ürün Adı"
               variant="outlined"
@@ -109,9 +97,9 @@ const FilterSortPanel: React.FC<FilterSortPanelProps> = ({
               onChange={handleChangeProductName}
               sx={{ flex: 1 }}
             />
-            <FormControl variant="outlined" sx={{ minWidth: 200, flex: 1 }}>
-              <InputLabel>Sırala</InputLabel>
-              <Select value={sortBy} onChange={handleChangeSortBy} label="Sırala">
+            <FormControl variant="outlined" sx={{ minWidth: { xs: 0, sm: 180 }, width: '100%', flex: 1 }}>
+              <InputLabel id="filter-sort">Sırala</InputLabel>
+              <Select labelId="filter-sort" value={sortBy} onChange={handleChangeSortBy} label="Sırala">
                 <MenuItem value="alphabetical">Alfabetik (A-Z)</MenuItem>
                 <MenuItem value="alphabetical-desc">Alfabetik (Z-A)</MenuItem>
                 <MenuItem value="price-asc">Fiyat (Artan)</MenuItem>

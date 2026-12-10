@@ -1,5 +1,5 @@
 import React from 'react';
-import { Card, CardContent, CardMedia, Typography, Box, Button, Chip } from '@mui/material';
+import { Card, CardContent, CardMedia, Typography, Box, Chip } from '@mui/material';
 
 interface ProductCardProps {
   name: string;
@@ -19,7 +19,7 @@ const ProductCard = ({ name, price, stock, image, description, discount }: Produ
     <Card sx={{ maxWidth: 345, boxShadow: 3, borderRadius: 2, transition: 'transform 0.2s', '&:hover': { transform: 'scale(1.05)' } }}>
       <CardMedia
         component="img"
-        image={image}
+        image={image.startsWith('https://example.com/') ? '/product-placeholder.svg' : image}
         alt={name}
         style={{ height: '300px', objectFit: 'cover' }}
       />
@@ -43,9 +43,6 @@ const ProductCard = ({ name, price, stock, image, description, discount }: Produ
             Stok: {stock}
           </Typography>
         </Box>
-        <Button variant="contained" color="primary" fullWidth style={{ marginTop: '10px' }}>
-          Sepete Ekle
-        </Button>
       </CardContent>
     </Card>
   );
